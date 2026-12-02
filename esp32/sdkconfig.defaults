@@ -1,0 +1,18 @@
+# The board's partition table, shipped with the OneWili component.
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="../../../libs/onewili/esp32/partitions.csv"
+
+# Bluetooth LE peripheral with NimBLE.
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+CONFIG_BT_NIMBLE_ROLE_PERIPHERAL=y
+CONFIG_BT_NIMBLE_ROLE_BROADCASTER=y
+CONFIG_BT_NIMBLE_ROLE_CENTRAL=n
+CONFIG_BT_NIMBLE_ROLE_OBSERVER=n
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=1
+CONFIG_BT_NIMBLE_SVC_GAP_DEVICE_NAME="HeartSim"
+CONFIG_BT_NIMBLE_SVC_GAP_APPEARANCE=0x0341
+
+# Nothing may write the `nvs` partition: it is the stock firmware's. No bond
+# store, and PHY calibration is redone at each boot instead of saved there.
+CONFIG_BT_NIMBLE_NVS_PERSIST=n
+CONFIG_ESP_PHY_CALIBRATION_AND_DATA_STORAGE=n
